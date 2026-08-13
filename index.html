@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio — Dewa Property</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   PENGATURAN
+   ═══════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  namaBrand: "Dewa Property",
+
+  // ── CADANGAN SPREADSHEET ──────────────────────────────────────────
+  // Tempel URL Aplikasi Web (Web App) Google Sheets Anda di sini
+  linkAppsScript: "",
+
+  // ── DATABASE (Supabase) ───────────────────────────────────────────
+  supabaseURL: "https://htfevundryyozdzufehj.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0ZmV2dW5kcnl5b3pkenVmZWhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU4NjExNDksImV4cCI6MjEwMTQzNzE0OX0.O9tUWEKvJW8snwoGwIpGzrp9SWbXfIuw1Qmgi2SqqtY",
+
+  // ── FOTO (Cloudinary) ─────────────────────────────────────────────
+  cloudName: "mnkila18",
+  uploadPreset: "Dewa_Property",
+
+  // ── AI (Gemini) ──────────────────────────────────────────────────
+  // geminiApiKey TIDAK lagi ditaruh di sini. Key sekarang hidup di
+  // environment variable GEMINI_API_KEY di Netlify (Site settings >
+  // Environment variables), dipakai oleh netlify/functions/gemini-text.js
+  // dan gemini-tts.js. Browser tidak pernah melihat key ini.
+  modelPro: "gemini-3.1-pro",
+  modelCepat: "gemini-3.6-flash",
+  modelCadangan: "gemini-3.5-flash-lite",
+  ttsModel: "gemini-3.1-flash-tts-preview",
+  ttsModelCadangan: "gemini-2.5-flash-preview-tts",
+
+  // ── KONTAK ────────────────────────────────────────────────────────
+  waUtama: "62881037208164",
+  namaAgen: "Admin Dewa Property",
+  linkSitus: "https://dewapropertycatalog.netlify.app/",
+};
+</script>
+
+<style>
+:root{
+  --ink:#0C1826; --ink2:#2C4054; --abu:#5F7488; --abu2:#8397A9;
+  --garis:#DDE4EC; --garis2:#EBF0F5; --latar:#F4F6F9; --putih:#fff;
+  --biru:#15487A; --biru6:#1A5990; --biru7:#0E3358; --biru5:#EAF1F8;
+  --hijau:#137B45; --hijau5:#E8F5EE; --emas:#A16D12; --emas5:#FAF2E2;
+  --merah:#B0322A; --merah5:#FBECEB;
+  --r1:8px; --r2:12px; --r3:16px;
+  --bayang:0 1px 3px rgba(12,24,38,.06);
+  --bayang2:0 4px 14px rgba(12,24,38,.08);
+  --sans:"Inter",system-ui,sans-serif; --disp:"Plus Jakarta Sans","Inter",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--latar);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #7FB2E5;outline-offset:2px;border-radius:6px}
+
+.bungkus{max-width:840px;margin:0 auto;padding:20px 18px 60px}
+
+/* ── Kepala ── */
+.atas{display:flex;align-items:center;gap:11px;margin-bottom:20px;flex-wrap:wrap}
+.lambang{width:36px;height:36px;border-radius:9px;background:var(--biru);display:grid;place-items:center;flex:none}
+.lambang svg{width:20px;height:20px;fill:#fff}
+.atas h1{font-family:var(--disp);font-size:18px;font-weight:800;margin:0;letter-spacing:-.02em}
+.atas p{margin:0;font-size:12px;color:var(--abu)}
+.atas .kanan{margin-left:auto;display:flex;gap:8px;align-items:center}
+.akun{font-size:12px;color:var(--abu);display:flex;align-items:center;gap:7px}
+.akun i{width:7px;height:7px;border-radius:50%;background:var(--hijau);display:block}
+
+/* ── Tab ── */
+.tab{display:flex;gap:4px;background:var(--putih);padding:5px;border-radius:99px;box-shadow:var(--bayang);margin-bottom:20px}
+.tab button{flex:1;padding:10px;border-radius:99px;font-weight:700;font-size:13.5px;color:var(--abu);min-height:44px}
+.tab button[aria-current="page"]{background:var(--biru);color:#fff}
+
+/* ── Kartu ── */
+.kartu{background:var(--putih);border:1px solid var(--garis2);border-radius:var(--r3);box-shadow:var(--bayang);padding:20px;margin-bottom:16px}
+.kartu h2{font-family:var(--disp);font-size:16px;font-weight:800;margin:0 0 3px}
+.kartu .ket{margin:0 0 16px;color:var(--abu);font-size:13.5px}
+
+/* ── Tombol ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;min-height:46px;border-radius:var(--r2);font-weight:700;font-size:14.5px;transition:background .15s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-utama{background:var(--biru);color:#fff}
+.btn-utama:hover{background:var(--biru6)}
+.btn-utama:disabled{opacity:.5;cursor:default}
+.btn-garis{background:var(--putih);border:1px solid var(--garis);color:var(--ink2)}
+.btn-garis:hover{background:var(--latar)}
+.btn-kecil{min-height:36px;padding:0 12px;font-size:12.5px;border-radius:var(--r1)}
+.btn-penuh{width:100%}
+
+/* ── Formulir ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column}
+.fg.lebar{grid-column:1/-1}
+.fg label{font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.fg label em{color:var(--merah);font-style:normal}
+.fg input,.fg select,.fg textarea{border:1px solid var(--garis);border-radius:var(--r1);background:var(--putih);padding:10px 12px;font-size:14.5px;min-height:44px;width:100%}
+.fg textarea{min-height:84px;resize:vertical;font-family:inherit}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:0;border-color:var(--biru);box-shadow:0 0 0 3px var(--biru5)}
+.fg .bantu{font-size:11.5px;color:var(--abu);margin-top:4px}
+.fg.salah input,.fg.salah select{border-color:#D08078;background:#FDF7F6}
+.fg .galat{font-size:12px;color:var(--merah);margin-top:4px;font-weight:600;display:none}
+.fg.salah .galat{display:block}
+
+/* ── Unggah ── */
+.jatuh{border:2.5px dashed var(--garis);border-radius:var(--r2);padding:28px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.jatuh:hover,.jatuh.atas2{border-color:var(--biru);background:var(--biru5)}
+.jatuh svg{width:30px;height:30px;color:var(--abu2);margin-bottom:7px}
+.jatuh b{display:block;font-family:var(--disp);font-weight:700;font-size:14.5px;margin-bottom:2px}
+.jatuh span{font-size:12.5px;color:var(--abu)}
+.jatuh input{display:none}
+.rak{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px}
+.fot{position:relative;aspect-ratio:1;border-radius:var(--r1);overflow:hidden;border:1px solid var(--garis);background:var(--latar)}
+.fot img,.fot video{width:100%;height:100%;object-fit:cover}
+.fot .n{position:absolute;left:4px;top:4px;background:rgba(12,24,38,.75);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px}
+.fot .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:15px;line-height:1}
+.fot .bar{position:absolute;left:6px;right:6px;bottom:6px;height:3px;background:rgba(255,255,255,.4);border-radius:99px;overflow:hidden}
+.fot .bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .2s}
+.fot .tutup{position:absolute;inset:0;background:rgba(176,50,42,.82);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
+
+/* ── Pesan ── */
+.pesan{border-radius:var(--r2);padding:13px 15px;font-size:13.5px;margin-bottom:16px;display:none;line-height:1.5}
+.pesan.on{display:block}
+.pesan b{display:block;font-family:var(--disp);font-weight:700;font-size:14px;margin-bottom:2px}
+.pesan.baik{background:var(--hijau5);border:1px solid #BFE3CE;color:#0B5B32}
+.pesan.buruk{background:var(--merah5);border:1px solid #EFC9C5;color:#8B241E}
+.pesan.info{background:var(--biru5);border:1px solid #C6DAEC;color:var(--biru7)}
+
+/* ── Statistik & Tabel ── */
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--putih);border:1px solid var(--garis2);border-radius:var(--r2);padding:14px;box-shadow:var(--bayang)}
+.st .l{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--abu)}
+.st .v{font-family:var(--disp);font-weight:800;font-size:25px;margin-top:4px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+.gulir{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--abu);padding:0 12px 8px;border-bottom:1px solid var(--garis)}
+td{padding:11px 12px;border-bottom:1px solid var(--garis2)}
+td .j{font-weight:600;display:block;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td .k{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--abu)}
+td select{border:1px solid var(--garis);border-radius:var(--r1);padding:6px 8px;font-size:12.5px;font-weight:600;min-height:36px;background:var(--putih)}
+
+.kosong{text-align:center;padding:36px 20px;color:var(--abu)}
+.kosong b{display:block;font-family:var(--disp);font-weight:700;font-size:15px;color:var(--ink);margin-bottom:3px}
+
+.hal{display:none}
+.hal.aktif{display:block}
+
+/* ── Login ── */
+.masuk{max-width:400px;margin:8vh auto;background:var(--putih);border-radius:var(--r3);box-shadow:var(--bayang2);padding:28px}
+.masuk .lambang{width:46px;height:46px;border-radius:12px;margin:0 auto 14px}
+.masuk .lambang svg{width:25px;height:25px}
+.masuk h1{font-family:var(--disp);font-size:20px;font-weight:800;text-align:center;margin:0 0 4px}
+.masuk p{text-align:center;color:var(--abu);font-size:13.5px;margin:0 0 22px}
+.masuk .fg{margin-bottom:12px}
+
+/* ── Hasil terbit & Mesin Video ── */
+.blok{border:1px solid var(--garis);border-radius:var(--r2);margin-bottom:10px;overflow:hidden}
+.blok-k{background:var(--latar);padding:9px 14px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--garis)}
+.blok-k b{font-family:var(--disp);font-weight:700;font-size:13.5px;flex:1}
+.blok-i{padding:14px;white-space:pre-wrap;font-size:14px;color:var(--ink2)}
+.tag{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag span{background:var(--biru5);color:var(--biru7);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.taut{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.taut a{flex:1;min-width:140px;text-decoration:none}
+
+.video-card{border:2px solid var(--biru);border-radius:var(--r3);padding:18px;margin-top:20px;background:var(--biru5)}
+.video-card h3{font-family:var(--disp);font-size:16px;font-weight:800;margin:0 0 3px;color:var(--biru7)}
+.video-card .sub{font-size:13px;color:var(--biru7);opacity:.9;margin:0 0 14px}
+.vopt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.vopt label{font-size:12.5px;font-weight:700;color:var(--biru7);margin-bottom:5px;display:block}
+.vopt select, .vopt input{width:100%;border:1px solid #C3D6E8;border-radius:var(--r1);background:#fff;padding:10px 12px;font-size:14px;min-height:44px;color:#0A1420}
+.prog{margin-top:16px;display:none}
+.prog.on{display:block}
+.prog-teks{font-size:13px;font-weight:700;color:var(--biru7);margin-bottom:6px;display:flex;justify-content:space-between}
+.prog-bar{height:8px;background:#CFE0EE;border-radius:99px;overflow:hidden}
+.prog-bar i{display:block;height:100%;background:var(--biru);border-radius:99px;width:0;transition:width .3s}
+
+#panggungCanvas{display:none;width:100%;max-width:260px;margin:16px auto 0;border-radius:12px;box-shadow:var(--bayang2);background:#000}
+.jadi{display:none;margin-top:16px;text-align:center}
+.jadi.on{display:block}
+.jadi video{width:100%;max-width:260px;border-radius:12px;background:#000;box-shadow:var(--bayang)}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- ═══ LAYAR MASUK ═══ -->
+<div id="layarMasuk">
+  <div class="masuk">
+    <div class="lambang"><svg viewBox="0 0 32 32"><path d="M16 2.6 23.4 10H8.6z"/><path d="M11.2 12.2h9.6l5.6 6.9H5.6z"/><path d="M8.4 21.3h15.2L29 29H3z"/></svg></div>
+    <h1 id="masukJudul">Dewa Property Studio</h1>
+    <p>Masuk untuk mengelola listing</p>
+    <div class="pesan" id="pesanMasuk"></div>
+    <div class="fg"><label for="mEmail">Email</label>
+      <input id="mEmail" type="email" autocomplete="username" placeholder="email@anda.com"></div>
+    <div class="fg"><label for="mSandi">Kata sandi</label>
+      <input id="mSandi" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <button class="btn btn-utama btn-penuh" id="btnMasuk" style="margin-top:6px">
+      <span id="lblMasuk">Masuk</span></button>
+  </div>
+</div>
+
+<!-- ═══ APLIKASI ═══ -->
+<div class="bungkus" id="layarApp" style="display:none">
+  <div class="atas">
+    <span class="lambang"><svg viewBox="0 0 32 32"><path d="M16 2.6 23.4 10H8.6z"/><path d="M11.2 12.2h9.6l5.6 6.9H5.6z"/><path d="M8.4 21.3h15.2L29 29H3z"/></svg></span>
+    <div><h1 id="brandNama">Dewa Property</h1><p>Studio</p></div>
+    <div class="kanan">
+      <span class="akun"><i></i><span id="akunEmail"></span></span>
+      <button class="btn btn-garis btn-kecil" id="btnKeluar">Keluar</button>
+    </div>
+  </div>
+
+  <div class="tab" role="tablist">
+    <button data-hal="terbit" aria-current="page" role="tab">Terbitkan</button>
+    <button data-hal="listing" role="tab">Listing</button>
+  </div>
+
+  <!-- TERBITKAN -->
+  <section class="hal aktif" id="hal-terbit">
+    <div class="pesan" id="pesanTerbit"></div>
+
+    <div class="kartu" id="formTerbit">
+      <h2>Properti baru</h2>
+      <p class="ket">Seret foto, isi data, tekan simpan. Langsung masuk database dan tampil di website.</p>
+
+      <div class="jatuh" id="jatuh" tabindex="0" role="button" aria-label="Pilih foto atau video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4 7 9M12 4l5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <b>Seret foto atau video ke sini</b>
+        <span>foto pertama jadi sampul di website</span>
+        <input id="pilihBerkas" type="file" accept="image/*,video/*" multiple>
+      </div>
+      <div class="rak" id="rak"></div>
+
+      <button class="btn btn-garis" id="btnAI" style="margin:16px 0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 13.7 8.3 19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7Z"/></svg>
+        <span id="lblAI">Isi otomatis dari foto</span></button>
+
+      <div class="grid2">
+        <div class="fg lebar"><label for="fJudul">Judul listing <em>*</em></label>
+          <input id="fJudul" placeholder="Rumah 2 lantai siap huni di Mengwi">
+          <div class="galat">Judul belum diisi</div></div>
+        <div class="fg"><label for="fKode">Kode listing</label>
+          <input id="fKode" placeholder="Kosongkan = dibuat otomatis (DP-001, dst)"></div>
+        <div class="fg"><label for="fHarga">Harga <em>*</em></label>
+          <input id="fHarga" placeholder="1.4 M atau 850 jt">
+          <div class="galat">Harga belum diisi</div></div>
+        <div class="fg"><label for="fTipe">Tipe</label>
+          <select id="fTipe"><option>Rumah</option><option>Apartemen</option><option>Tanah</option><option>Ruko</option><option>Gudang</option><option>Kost</option><option>Villa</option><option>Kantor</option></select></div>
+        <div class="fg"><label for="fListing">Penawaran</label>
+          <select id="fListing"><option>Dijual</option><option>Disewa</option></select></div>
+        <div class="fg"><label for="fPeriode">Periode sewa</label>
+          <select id="fPeriode"><option value="">— untuk dijual</option><option value="tahun">per tahun</option><option value="bulan">per bulan</option></select></div>
+        <div class="fg"><label for="fKota">Kota / Kabupaten</label><input id="fKota" placeholder="Badung"></div>
+        <div class="fg"><label for="fArea">Kecamatan</label><input id="fArea" placeholder="Mengwi"></div>
+        <div class="fg lebar"><label for="fAlamat">Alamat</label><input id="fAlamat" placeholder="Perumahan Lumbung Lestari Blok C-1"></div>
+      </div>
+
+      <div class="grid3" style="margin-top:12px">
+        <div class="fg"><label for="fKt">Kamar tidur</label><input id="fKt" inputmode="numeric" placeholder="3"></div>
+        <div class="fg"><label for="fKm">Kamar mandi</label><input id="fKm" inputmode="numeric" placeholder="2"></div>
+        <div class="fg"><label for="fSertifikat">Sertifikat</label>
+          <select id="fSertifikat"><option value="">—</option><option>SHM</option><option>HGB</option><option>Girik</option><option>Strata</option><option>AJB</option></select></div>
+        <div class="fg"><label for="fLt">Luas tanah (m²)</label><input id="fLt" inputmode="numeric" placeholder="120"></div>
+        <div class="fg"><label for="fLb">Luas bangunan (m²)</label><input id="fLb" inputmode="numeric" placeholder="90"></div>
+        <div class="fg"><label for="fAgen">Penanggung jawab</label><input id="fAgen" placeholder="Nama agen"></div>
+      </div>
+
+      <div class="grid2" style="margin-top:12px">
+        <div class="fg lebar"><label for="fDeskripsi">Deskripsi</label>
+          <textarea id="fDeskripsi" placeholder="Apa yang membuat properti ini menarik"></textarea></div>
+        <div class="fg lebar"><label for="fFitur">Fasilitas</label>
+          <input id="fFitur" placeholder="Carport, Taman, Listrik 2200 VA">
+          <div class="bantu">Pisahkan dengan koma</div></div>
+      </div>
+
+      <button class="btn btn-utama btn-penuh" id="btnSimpan" style="margin-top:20px;min-height:52px">
+        <span id="lblSimpan">Simpan &amp; terbitkan</span></button>
+    </div>
+
+    <div class="kartu" id="hasilTerbit" style="display:none">
+      <h2>Sudah terbit</h2>
+      <p class="ket" id="ketHasil"></p>
+      <div id="isiKonten"></div>
+      
+      <!-- STUDIO VIDEO ENGINE UI -->
+      <div class="video-card">
+        <h3>Generator Video TikTok / Reels (100% Gratis)</h3>
+        <p class="sub">Foto properti disusun jadi klip vertikal (9:16) dengan narasi AI dan musik.</p>
+        
+        <div class="fg lebar" style="margin-bottom:12px;">
+          <label>Link Referensi / Deskripsi Gaya TikTok (Opsional)</label>
+          <input id="vRefLink" placeholder="Misal: https://vt.tiktok.com/... atau 'gaya cepat jedag-jedug sinematik'">
+          <div class="bantu" style="color:var(--biru7)">AI akan membaca gaya dari referensi ini untuk menyesuaikan tempo video.</div>
+        </div>
+
+        <div class="vopt">
+          <div><label>Gaya Video Preset</label>
+            <select id="vGayaPreset">
+              <option value="auto">Otomatis (Sesuai Referensi / AI)</option>
+              <option value="fast">Jedag-Jedug / Potongan Cepat</option>
+              <option value="slow">Luxury Sinematik (Halus)</option>
+              <option value="aesthetic">Estetik Warm & Cozy</option>
+            </select>
+          </div>
+          <div><label>Suara Pengisi AI</label>
+            <select id="vSuara">
+              <option value="Kore">Perempuan — Tegas</option>
+              <option value="Leda">Perempuan — Ramah</option>
+              <option value="Puck">Laki-laki — Ceria</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="vopt" style="margin-bottom:0;">
+          <div><label>Musik Latar</label>
+            <select id="vMusik">
+              <option value="auto">Otomatis (Dipilih AI)</option>
+              <option value="berkas">Lagu Sendiri (Upload MP3/WAV)</option>
+              <option value="megah">Buatan AI: Megah & Sinematik</option>
+              <option value="lembut">Buatan AI: Lembut & Hangat</option>
+              <option value="ceria">Buatan AI: Ceria & Ringan</option>
+              <option value="tidak">Tanpa Musik</option>
+            </select>
+          </div>
+          <div><label>Format Output</label>
+            <select id="vRasio"><option value="9:16">Vertikal 9:16 (TikTok/Reels)</option></select>
+          </div>
+        </div>
+        
+        <!-- File input tersembunyi untuk musik kustom -->
+        <div class="fg lebar" id="barisMusik" style="display:none; margin-bottom:12px;">
+          <label>Upload Lagu Anda</label>
+          <input id="vBerkasMusik" type="file" accept="audio/*">
+        </div>
+
+        <button class="btn btn-utama btn-penuh" id="btnVideoRender" style="min-height:48px; margin-top:12px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M4 6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="m14 9 6-3v12l-6-3"/></svg>
+          <span id="lblVideoRender">Render Video TikTok Sekarang</span>
+        </button>
+        
+        <div class="prog" id="progDiv">
+          <div class="prog-teks"><span id="progTeks">Menyiapkan...</span><span id="progPersen">0%</span></div>
+          <div class="prog-bar"><i id="progBar"></i></div>
+          <div style="font-size:11.5px;color:var(--biru7);margin-top:6px;opacity:0.8;">Rendering berjalan gratis di browser Anda. Jangan tutup tab.</div>
+        </div>
+        
+        <canvas id="panggungCanvas" width="720" height="1280"></canvas>
+        <div class="jadi" id="jadiDiv">
+          <video id="jadiVid" controls playsinline></video><br>
+          <a class="btn btn-utama btn-penuh" id="unduhVid" style="margin-top:8px; text-decoration:none;" download>Unduh Video MP4</a>
+          <div style="font-size:12px;color:var(--abu);margin-top:6px;" id="ketVid"></div>
+        </div>
+      </div>
+
+      <div class="taut" id="tautHasil"></div>
+      <button class="btn btn-garis btn-penuh" id="btnLagi" style="margin-top:16px">Terbitkan properti berikutnya</button>
+    </div>
+  </section>
+
+  <!-- LISTING -->
+  <section class="hal" id="hal-listing">
+    <div class="stat" id="statistik"></div>
+    <div class="pesan" id="pesanListing"></div>
+    <div class="kartu">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <h2 style="flex:1;margin:0">Semua listing</h2>
+        <input id="cari" placeholder="Cari…" style="border:1px solid var(--garis);border-radius:var(--r2);padding:0 13px;min-height:42px;min-width:170px;background:var(--putih)">
+        <button class="btn btn-garis btn-kecil" id="btnSegar">Muat ulang</button>
+      </div>
+      <div class="gulir" id="tabel"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $=(s,p=document)=>p.querySelector(s);
+const $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ada=v=>!!String(v||"").trim();
+
+let SESI=null, DATA=[], ANTRIAN=[], idKe=1;
+let HASIL_AI_JSON = null, BERKAS_MEDIA = [];
+
+/* ═══ Supabase ═══ */
+function sbURL(jalur){ return CONFIG.supabaseURL.replace(/\/$/,"") + jalur; }
+function sbHeader(pakaiSesi=true){
+  const h={ apikey:CONFIG.supabaseAnonKey, "Content-Type":"application/json" };
+  h.Authorization = (pakaiSesi && SESI) ? `Bearer ${SESI.access_token}` : `Bearer ${CONFIG.supabaseAnonKey}`;
+  return h;
+}
+async function sbBaca(jalur){
+  const res=await fetch(sbURL("/rest/v1"+jalur),{headers:sbHeader()});
+  const t=await res.text();
+  let j; try{ j=JSON.parse(t); }catch{ throw new Error("Balasan database tidak terbaca"); }
+  if(!res.ok) throw new Error(j.message||j.hint||`Database menjawab ${res.status}`);
+  return j;
+}
+async function sbTulis(jalur,badan,metode="POST"){
+  const res=await fetch(sbURL("/rest/v1"+jalur),{
+    method:metode,
+    headers:{...sbHeader(), Prefer:"return=representation"},
+    body:JSON.stringify(badan),
+  });
+  const t=await res.text();
+  let j; try{ j=t?JSON.parse(t):[]; }catch{ throw new Error("Balasan database tidak terbaca"); }
+  if(!res.ok){
+    const p=j.message||j.hint||`Database menjawab ${res.status}`;
+    if(/row-level security|permission/i.test(p)) throw new Error("Database menolak: izin menulis belum dipasang.");
+    throw new Error(p);
+  }
+  return j;
+}
+
+/* ═══ Masuk ═══ */
+async function masuk(email,sandi){
+  const res=await fetch(sbURL("/auth/v1/token?grant_type=password"),{
+    method:"POST",
+    headers:{ apikey:CONFIG.supabaseAnonKey, "Content-Type":"application/json" },
+    body:JSON.stringify({ email, password:sandi }),
+  });
+  const j=await res.json();
+  if(!res.ok) throw new Error(j.error_description||j.message||`Gagal masuk (${res.status})`);
+  return j;
+}
+
+function keRupiah(v){
+  if(v==null||v==="") return null;
+  const s=String(v).trim().toLowerCase();
+  let x=1;
+  if(/jt|juta/.test(s)) x=1e6; else if(/rb|ribu/.test(s)) x=1e3; else if(/\bm\b|miliar|milyar|[\d\s]m$/.test(s)) x=1e9;
+  const b=s.replace(/rp|idr|\s|jt|juta|rb|ribu|miliar|milyar|m\b/gi,"");
+  if(x>1){ const n=parseFloat(b.replace(",",".").replace(/[^0-9.]/g,"")); return isFinite(n)?Math.round(n*x):null; }
+  const n=parseInt(b.replace(/[^0-9]/g,""),10); return isFinite(n)?n:null;
+}
+const angka=v=>{ const n=parseInt(String(v??"").replace(/[^0-9]/g,""),10); return isFinite(n)?n:null; };
+const rupiah=n=>n==null?"—":n>=1e9?"Rp "+(n/1e9).toFixed(2).replace(/\.?0+$/,"").replace(".",",")+" M"
+  :n>=1e6?"Rp "+Math.round(n/1e6)+" Jt":"Rp "+n.toLocaleString("id-ID");
+const rupiahPenuh=n=>n==null?"Harga atas permintaan":"Rp "+n.toLocaleString("id-ID");
+function normWa(v){ let s=String(v||"").replace(/[^0-9]/g,""); if(!s) return "";
+  if(s.startsWith("0")) s="62"+s.slice(1); else if(s.startsWith("8")) s="62"+s; return s.length>=9?s:""; }
+
+/* ═══ Unggah foto ═══ */
+function gambarRak(){
+  $("#rak").innerHTML=ANTRIAN.map((it,i)=>`
+    <div class="fot">
+      ${it.video?`<video src="${it.pra}" muted></video>`:`<img src="${it.pra}" alt="">`}
+      <span class="n">${i+1}</span>
+      ${it.status==="unggah"?`<div class="bar"><i style="width:${it.maju||0}%"></i></div>`:""}
+      ${it.status==="gagal"?`<div class="tutup">Gagal</div>`:""}
+      <button class="x" data-buang="${it.id}" aria-label="Hapus">&times;</button>
+    </div>`).join("");
+}
+async function unggahSatu(it){
+  it.status="unggah"; it.maju=0; gambarRak();
+  const fd=new FormData(); fd.append("file",it.file); fd.append("upload_preset",CONFIG.uploadPreset);
+  try{
+    it.url=await new Promise((res,rej)=>{
+      const x=new XMLHttpRequest();
+      x.open("POST",`https://api.cloudinary.com/v1_1/${CONFIG.cloudName}/auto/upload`);
+      x.upload.onprogress=e=>{ if(e.lengthComputable){ it.maju=Math.round(e.loaded/e.total*100); gambarRak(); } };
+      x.onload=()=>{ let j; try{j=JSON.parse(x.responseText);}catch{j=null;}
+        (x.status>=200&&x.status<300&&j&&j.secure_url)?res(j.secure_url):rej(new Error(j?.error?.message||"kode "+x.status)); };
+      x.onerror=()=>rej(new Error("Koneksi terputus"));
+      x.send(fd);
+    });
+    it.status="selesai";
+  }catch(e){ it.status="gagal"; it.pesan=e.message; }
+  gambarRak();
+}
+function tambahBerkas(files){
+  [...files].forEach(f=>{
+    if(!/^image\/|^video\//.test(f.type)) return;
+    const it={id:idKe++,file:f,video:f.type.startsWith("video"),pra:URL.createObjectURL(f),status:"antri"};
+    ANTRIAN.push(it); unggahSatu(it);
+  });
+  gambarRak();
+}
+
+/* ═══ AI PINTAR ═══ */
+function kecilkan(file,maks=760){
+  return new Promise((res,rej)=>{
+    const im=new Image();
+    im.onload=()=>{ const r=Math.min(maks/im.width,maks/im.height,1);
+      const c=document.createElement("canvas");
+      c.width=Math.round(im.width*r); c.height=Math.round(im.height*r);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      res(c.toDataURL("image/jpeg",0.72).split(",")[1]); };
+    im.onerror=()=>rej(new Error("Gambar tidak terbaca"));
+    im.src=URL.createObjectURL(file);
+  });
+}
+
+async function tanyaAI(prompt, gambar=[], modelSpesifik=null){
+  const models = modelSpesifik ? [modelSpesifik] : [CONFIG.modelPro, CONFIG.modelCepat, CONFIG.modelCadangan].filter(Boolean);
+  const res = await fetch("/.netlify/functions/gemini-text", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt, gambar, models }),
+  });
+  const d = await res.json();
+  if(!d.ok) throw new Error(d.error || `kode ${res.status}`);
+  try{ return JSON.parse(d.text.replace(/^```json\s*|^```\s*|\s*```$/g,"")); }
+  catch{ throw new Error("Balasan AI tidak berbentuk JSON valid"); }
+}
+
+/* ═══ Simpan & Edit Listing ═══ */
+function pesan(id,jenis,judul,isi){ const el=$(id); el.className="pesan on "+jenis; el.innerHTML=`<b>${esc(judul)}</b>${isi}`; try{el.scrollIntoView({behavior:"smooth",block:"nearest"});}catch{} }
+const sembunyi=id=>$(id).classList.remove("on");
+
+async function simpan(){
+  sembunyi("#pesanTerbit");
+  const v=id=>$(id).value.trim();
+  const wajib=[["#fJudul",x=>x.length>2],["#fHarga",x=>keRupiah(x)!==null]];
+  let lolos=true, awal=null;
+  wajib.forEach(([id,uji])=>{
+    const ok=uji(v(id)); $(id).closest(".fg").classList.toggle("salah",!ok);
+    if(!ok){ lolos=false; awal=awal||$(id); }
+  });
+  if(!lolos){ awal.focus(); pesan("#pesanTerbit","buruk","Belum lengkap","Kolom bertanda merah wajib diisi."); return; }
+
+  const btn=$("#btnSimpan"); btn.disabled=true;
+  $("#lblSimpan").textContent="Menyimpan…";
+
+  try{
+    const editId = $("#formTerbit").dataset.editId;
+    const baris={
+      ...(v("#fKode") ? {kode:v("#fKode")} : {}),
+      judul:v("#fJudul"), deskripsi:v("#fDeskripsi")||null, tipe:v("#fTipe"),
+      listing:v("#fListing"), status:"Tersedia",
+      harga:keRupiah(v("#fHarga")), periode:v("#fPeriode")||null,
+      kota:v("#fKota")||null, area:v("#fArea")||null, alamat:v("#fAlamat")||null,
+      kt:angka(v("#fKt")), km:angka(v("#fKm")), lt:angka(v("#fLt")), lb:angka(v("#fLb")),
+      sertifikat:v("#fSertifikat")||null,
+      fitur:v("#fFitur")?v("#fFitur").split(",").map(s=>s.trim()).filter(Boolean):null,
+      agen:v("#fAgen")||CONFIG.namaAgen, wa:normWa(CONFIG.waUtama),
+    };
+
+    let listing = null;
+    const fotoSelesai = ANTRIAN.filter(x=>x.status==="selesai");
+
+    // 1. UPDATE/SIMPAN DI SUPABASE
+    if (editId) {
+      const [hasilUpdate] = await sbTulis(`/listings?id=eq.${editId}`, baris, "PATCH");
+      listing = hasilUpdate || { ...baris, id: editId, kode: v("#fKode") };
+    } else {
+      const [hasilBaru] = await sbTulis("/listings", [baris]);
+      listing = hasilBaru;
+      if(fotoSelesai.length){
+        await sbTulis("/media", fotoSelesai.map((f,i)=>({
+          listing_id:listing.id, url:f.url, tipe:f.video?"video":"image", urutan:i,
+        })));
+        baris.foto = fotoSelesai.map(f => f.url).join("|");
+      }
+    }
+
+    // 2. BACKUP PINTAR KE GOOGLE SHEETS (Jalan saat Baru & Edit)
+    if (CONFIG.linkAppsScript) {
+      const payloadSpreadsheet = { ...baris, id: listing.id };
+      fetch(CONFIG.linkAppsScript, { 
+        method: "POST", 
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payloadSpreadsheet) 
+      }).catch(e => console.warn("Spreadsheet backup gagal:", e));
+    }
+
+    $("#lblSimpan").textContent="Menyusun konten AI…";
+    let konten=null, errorKonten=null;
+    if(!editId){
+      try{ konten=await buatKonten(listing, fotoSelesai); }catch(e){ errorKonten=e.message; console.warn("konten:",e.message); }
+    }
+    
+    BERKAS_MEDIA = fotoSelesai.map(a => ({ file: a.file, isVideo: !!a.video, previewUrl: a.pra }));
+    tampilHasil(listing,konten,errorKonten);
+    await muatData();
+  }catch(err){
+    pesan("#pesanTerbit","buruk", $("#formTerbit").dataset.editId ? "Gagal update" : "Gagal menyimpan", esc(err.message));
+  }
+  btn.disabled=false; $("#lblSimpan").textContent=$("#formTerbit").dataset.editId ? "Update properti" : "Simpan & terbitkan";
+}
+
+async function buatKonten(d, fotoArr){
+  const g = await Promise.all((fotoArr||[]).slice(0,6).map(f=>kecilkan(f.file)));
+  const refLink = $("#vRefLink") ? $("#vRefLink").value : "";
+  const refText = refLink ? `REFERENSI GAYA TIKTOK PENGUNA: ${refLink}. Analisis gaya, tempo, dan cara penceritaan dari konteks referensi ini.` : "";
+
+  return await tanyaAI(`Kamu content strategist TikTok/Reels khusus properti di Indonesia.
+
+DATA PROPERTI:
+Judul: ${d.judul} | ${d.tipe} | ${d.listing}
+Harga: ${rupiahPenuh(d.harga)}${d.periode?" per "+d.periode:""}
+Lokasi: ${[d.area,d.kota].filter(Boolean).join(", ")||"-"}
+Kamar: ${d.kt||"-"} tidur, ${d.km||"-"} mandi | Tanah ${d.lt||"-"}m2, Bangunan ${d.lb||"-"}m2
+Fasilitas: ${(d.fitur||[]).join(", ")||"-"}
+${refText}
+
+AMATI FOTO YANG DILAMPIRKAN. Gunakan detail visual nyata untuk naskah video. Gambar dilampirkan berurutan mulai nomor 1.
+
+Balas HANYA JSON:
+{
+  "captionFacebook": "Caption 3-5 baris, hangat & informatif",
+  "captionTiktok": "Caption 2-3 baris untuk TikTok, pakai SEO kata kunci",
+  "hashtag": ["#tag1", "#tag2"],
+  "durasi": "misal 18 detik",
+  "shots": [
+    {"foto":1, "gerakan":"zoomIn|zoomOut|panRight|panLeft", "teks":"Teks layar (max 5 kata)", "narasi":"Kalimat diucapkan pengisi suara"}
+  ]
+}`, g, CONFIG.modelPro);
+}
+
+function tampilHasil(d,k,errKonten){
+  $("#formTerbit").style.display="none";
+  $("#hasilTerbit").style.display="block";
+  $("#ketHasil").innerHTML=`<b>${esc(d.judul)}</b> dengan kode <b>${esc(d.kode)}</b> sudah masuk database.`;
+
+  const blok=(j,isi)=>`<div class="blok"><div class="blok-k"><b>${esc(j)}</b></div><div class="blok-i">${isi}</div></div>`;
+
+  let html="";
+  if(k){
+    HASIL_AI_JSON = k; // Simpan untuk mesin video
+    const tags=(k.hashtag||[]).join(" ");
+    html+=blok("Caption TikTok",`${esc(k.captionTiktok||"")}<div class="tag">${(k.hashtag||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`);
+    html+=blok("Caption Facebook",esc(k.captionFacebook||""));
+  }else{
+    HASIL_AI_JSON = null;
+    html=`<div class="pesan on info"><b>Konten gagal tersusun</b>Data aman. ${errKonten?esc(errKonten):"AI tidak dipakai untuk properti ini."}</div>`;
+  }
+  
+  $("#isiKonten").innerHTML=html;
+
+  const situs=ada(CONFIG.linkSitus)?CONFIG.linkSitus.replace(/\/$/,"")+"/?kode="+encodeURIComponent(d.kode):"";
+  const cap=encodeURIComponent(((k&&k.captionFacebook)||d.judul)+"\n\n"+((k&&(k.hashtag||[]).join(" "))||""));
+  $("#tautHasil").innerHTML=`
+    ${situs?`<a class="btn btn-garis" href="${situs}" target="_blank" rel="noopener">Lihat di website</a>`:""}
+    ${situs?`<a class="btn btn-garis" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(situs)}&quote=${cap}" target="_blank" rel="noopener">Bagikan ke Facebook</a>`:""}
+    <a class="btn btn-garis" href="https://www.tiktok.com/upload" target="_blank" rel="noopener">Buka TikTok</a>`;
+  try{ window.scrollTo({top:0,behavior:"smooth"}); }catch{}
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   MESIN VIDEO LOKAL GRATIS (Canvas + Audio Synthesis)
+   ═══════════════════════════════════════════════════════════════════ */
+function pcmKeWav(pcm, rate=24000, ch=1){
+  const buf=new ArrayBuffer(44+pcm.length), dv=new DataView(buf);
+  const tulis=(o,t)=>{ for(let i=0;i<t.length;i++) dv.setUint8(o+i,t.charCodeAt(i)); };
+  tulis(0,"RIFF"); dv.setUint32(4,36+pcm.length,true); tulis(8,"WAVEfmt ");
+  dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,ch,true);
+  dv.setUint32(24,rate,true); dv.setUint32(28,rate*ch*2,true);
+  dv.setUint16(32,ch*2,true); dv.setUint16(34,16,true);
+  tulis(36,"data"); dv.setUint32(40,pcm.length,true);
+  new Uint8Array(buf,44).set(pcm);
+  return buf;
+}
+const b64KeBytes = b64 => { const bin=atob(b64), a=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; };
+
+async function buatSuara(teks, suara){
+  const models = [CONFIG.ttsModel, CONFIG.ttsModelCadangan].filter(Boolean);
+  const res = await fetch("/.netlify/functions/gemini-tts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ teks, suara, models }),
+  });
+  const d = await res.json();
+  if(!d.ok) throw new Error(d.error || `kode ${res.status}`);
+  const rate = parseInt((d.mimeType||"").match(/rate=(\d+)/)?.[1] || "24000", 10);
+  return pcmKeWav(b64KeBytes(d.data), rate);
+}
+
+function potongSubtitle(teks, maksKata=5){
+  const kata=String(teks||"").trim().split(/\s+/).filter(Boolean);
+  const out=[];
+  for(let i=0;i<kata.length;i+=maksKata) out.push(kata.slice(i,i+maksKata).join(" "));
+  return out.length? out : [""];
+}
+
+function gambarPenuhStyle(ctx, media, W, H, zoom, offsetPanX=0){
+  const mw = media.videoWidth || media.naturalWidth || media.width;
+  const mh = media.videoHeight || media.naturalHeight || media.height;
+  if(!mw || !mh) return;
+  const skala = Math.max(W/mw, H/mh) * zoom;
+  const w = mw*skala, h = mh*skala;
+  ctx.drawImage(media, (W-w)/2 + offsetPanX, (H-h)/2, w, h);
+}
+
+function tulisKotakTeks(ctx, teks, W, y, opsi={}){
+  const { ukuran=42, bg="rgba(14,28,43,.85)", warna="#fff", maksLebar=W*0.86, tebal=800 } = opsi;
+  ctx.font = `${tebal} ${ukuran}px "Plus Jakarta Sans", Inter, sans-serif`;
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  const kata=String(teks||"").split(/\s+/).filter(Boolean);
+  const baris=[]; let kini="";
+  kata.forEach(k=>{
+    const coba = kini? kini+" "+k : k;
+    if(ctx.measureText(coba).width > maksLebar && kini){ baris.push(kini); kini=k; }
+    else kini=coba;
+  });
+  if(kini) baris.push(kini);
+  if(!baris.length) return;
+  const tinggiBaris = ukuran*1.28, totalT = baris.length*tinggiBaris;
+  const lebarMaks = Math.max(...baris.map(b=>ctx.measureText(b).width));
+  const padX=24, padY=16, r=14, bw = Math.min(lebarMaks+padX*2, W-30), bh = totalT+padY*2;
+  const bx = (W-bw)/2, by = y - bh/2;
+  ctx.fillStyle=bg; ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,r); ctx.fill();
+  ctx.fillStyle=warna; baris.forEach((b,i)=> ctx.fillText(b, W/2, by+padY+tinggiBaris*(i+0.5)));
+}
+
+function pilihFormat(){
+  for(const m of ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm']) 
+    if(window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+  return "";
+}
+
+function majuProgres(teks, persen){
+  $("#progDiv").classList.add("on");
+  $("#progTeks").textContent=teks; $("#progPersen").textContent=Math.round(persen)+"%";
+  $("#progBar").style.width=persen+"%";
+}
+
+const RESEP_MUSIK = {
+  lembut: {akor:[[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]], gel:"sine", ketuk:3.4},
+  megah:  {akor:[[130.81,196,261.63],[146.83,220,293.66],[110,164.81,220],[123.47,185,246.94]], gel:"triangle", ketuk:4.2, nada:true},
+  ceria:  {akor:[[261.63,329.63,392],[293.66,369.99,440],[329.63,415.3,493.88],[246.94,311.13,392]], gel:"triangle", ketuk:2.2, nada:true},
+};
+
+function bangunMusik(ac, jenis, durasi, volume){
+  const r=RESEP_MUSIK[jenis]; if(!r) return null;
+  const keluar=ac.createGain(); keluar.gain.value=volume;
+  const lpf=ac.createBiquadFilter(); lpf.type="lowpass"; lpf.frequency.value=jenis==="megah"?1800:2600; lpf.connect(keluar);
+  let t=0, i=0;
+  while(t < durasi){
+    const akor=r.akor[i % r.akor.length], pjg=Math.min(r.ketuk, durasi-t);
+    akor.forEach((f)=>{
+      const o=ac.createOscillator(), g2=ac.createGain(); o.type=r.gel; o.frequency.value=f;
+      g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.22/akor.length, t+0.5);
+      g2.gain.setValueAtTime(0.22/akor.length, t+pjg-0.7); g2.gain.exponentialRampToValueAtTime(0.0001, t+pjg);
+      o.connect(g2); g2.connect(lpf); o.start(t); o.stop(t+pjg+0.05);
+    });
+    t+=pjg; i++;
+  }
+  keluar.gain.setValueAtTime(volume, Math.max(0,durasi-1.2)); keluar.gain.linearRampToValueAtTime(0.0001, durasi);
+  return keluar;
+}
+
+// Logika Pemilihan Musik
+$("#vMusik").onchange = () => {
+  $("#barisMusik").style.display = $("#vMusik").value === "berkas" ? "block" : "none";
+};
+
+$("#btnVideoRender").onclick = async () => {
+  if(!HASIL_AI_JSON) return alert("Naskah belum disusun oleh AI.");
+  if(!BERKAS_MEDIA.length) return alert("Tidak ada foto.");
+  const format=pilihFormat();
+  if(!format) return alert("Perekaman video tidak didukung browser ini.");
+
+  $("#btnVideoRender").disabled=true;
+  $("#lblVideoRender").textContent="Memproses Render Video…";
+  $("#jadiDiv").classList.remove("on");
+  
+  let ac=null;
+  try{
+    const shots = (HASIL_AI_JSON.shots||[]).filter(s=>s.narasi||s.aksi);
+    const narasiPer = shots.map(s=>String(s.narasi||s.aksi||"").trim());
+    const narasiPenuh = narasiPer.join(" ");
+
+    majuProgres("Membuat Suara AI Dubbing…", 10);
+    let wav=null; try{ wav = await buatSuara(narasiPenuh, $("#vSuara").value); }catch(e){console.warn(e);}
+
+    ac = new (window.AudioContext||window.webkitAudioContext)();
+    let audioBuf=null, durasi=Math.max(8, narasiPenuh.split(/\s+/).length*0.38);
+    if(wav){ audioBuf = await ac.decodeAudioData(wav); durasi = audioBuf.duration + 0.5; }
+
+    const gayaPreset = $("#vGayaPreset").value;
+    const tempoMultiplier = gayaPreset === "fast" ? 0.7 : (gayaPreset === "slow" ? 1.3 : 1.0);
+    durasi = durasi * tempoMultiplier;
+
+    // --- LOGIKA PEMILIHAN MUSIK (AI / KUSTOM) ---
+    let musikJenis = $("#vMusik").value;
+    let musikBuf = null;
+
+    if (musikJenis === "auto") {
+      if (gayaPreset === "fast") musikJenis = "ceria";
+      else if (gayaPreset === "slow" || gayaPreset === "aesthetic") musikJenis = "lembut";
+      else musikJenis = "megah"; // default
+    }
+
+    if (musikJenis === "berkas") {
+      const f = $("#vBerkasMusik").files[0];
+      if (f) {
+        majuProgres("Membaca lagu Anda…", 15);
+        try { musikBuf = await ac.decodeAudioData(await f.arrayBuffer()); }
+        catch { console.warn("Lagu gagal dibaca"); musikJenis = "tidak"; }
+      } else {
+        musikJenis = "tidak"; 
+      }
+    }
+
+    const bobot = wav ? narasiPer.map(t=>Math.max(t.length,12)) : shots.map(()=>1);
+    const total = bobot.reduce((a,b)=>a+b,0);
+    let mulai=0;
+    const babak = shots.map((s,i)=>{
+      const d = durasi*bobot[i]/total, b = {shot:s, mulai, akhir:mulai+d, durasi:d, subs:[]};
+      const potong = wav ? potongSubtitle(narasiPer[i]) : [];
+      const per = potong.length? d/potong.length : d;
+      potong.forEach((t,k)=> b.subs.push({t, mulai:mulai+per*k, akhir:mulai+per*(k+1)}));
+      mulai += d; return b;
+    });
+
+    majuProgres("Menyiapkan Kanvas TikTok (9:16)…", 25);
+    const media = (await Promise.all(BERKAS_MEDIA.map(b=>new Promise(res=>{
+      if(b.isVideo){ const v=document.createElement("video"); v.muted=true; v.playsInline=true; v.loop=true; v.onloadeddata=()=>res(v); v.onerror=()=>res(null); v.src=b.previewUrl; }
+      else{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=b.previewUrl; }
+    })))).filter(Boolean);
+
+    const cv=$("#panggungCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+    cv.style.display="block";
+
+    const vStream = cv.captureStream(30), trek = [...vStream.getVideoTracks()], sumber=[];
+    let dest=null;
+    
+    if(audioBuf || musikBuf || (musikJenis!=="tidak" && musikJenis!=="berkas")){
+      dest = ac.createMediaStreamDestination();
+      if(audioBuf){ 
+        const src=ac.createBufferSource(); src.buffer=audioBuf; src.connect(dest); src.connect(ac.destination); sumber.push(src); 
+      }
+      if(musikBuf){
+        const src=ac.createBufferSource(); src.buffer=musikBuf; src.loop=true;
+        const g2=ac.createGain(); g2.gain.value=0.25; 
+        g2.gain.setValueAtTime(0.25, Math.max(0, durasi-1.2));
+        g2.gain.linearRampToValueAtTime(0.0001, durasi);
+        src.connect(g2); g2.connect(dest); g2.connect(ac.destination);
+        sumber.push(src);
+      } else if(musikJenis!=="tidak" && musikJenis!=="berkas"){ 
+        const node=bangunMusik(ac, musikJenis, durasi, 0.2); if(node){ node.connect(dest); node.connect(ac.destination); } 
+      }
+      trek.push(...dest.stream.getAudioTracks());
+    }
+    
+    const stream = new MediaStream(trek);
+    const rec = new MediaRecorder(stream, {mimeType:format, videoBitsPerSecond:4_500_000});
+    const potongan=[]; rec.ondataavailable = e =>{ if(e.data.size) potongan.push(e.data); };
+    const selesai = new Promise(res=> rec.onstop=res);
+    
+    const t0 = performance.now();
+    if(ac.state==="suspended") await ac.resume();
+    rec.start(200); sumber.forEach(x=>x.start());
+
+    await new Promise(res=>{
+      function frame(){
+        const t=(performance.now()-t0)/1000;
+        if(t>=durasi){ res(); return; }
+        const b = babak.find(x=> t>=x.mulai && t<x.akhir) || babak[babak.length-1];
+        const idx = babak.indexOf(b), nomor = parseInt(b.shot.foto,10);
+        const m = (nomor>=1 && media[nomor-1]) ? media[nomor-1] : media[idx % media.length];
+        const maju = Math.min(Math.max((t-b.mulai)/b.durasi,0),1);
+
+        ctx.fillStyle="#000"; ctx.fillRect(0,0,W,H);
+
+        // Simulasi Gerakan Kamera (Ken Burns / Pan / Flash Effect)
+        let zoom = 1.0 + 0.12 * maju;
+        let panX = 0;
+        if(b.shot.gerakan === "panRight") panX = 30 * maju;
+        if(b.shot.gerakan === "panLeft") panX = -30 * maju;
+        if(b.shot.gerakan === "zoomOut") zoom = 1.15 - 0.12 * maju;
+
+        if(m.tagName==="VIDEO"){ if(m.paused) m.play().catch(()=>{}); gambarPenuhStyle(ctx,m,W,H,1.02, panX); }
+        else gambarPenuhStyle(ctx,m,W,H, zoom, panX);
+
+        // Flash Effect jika mode Jedag-Jedug (Fast)
+        if(gayaPreset === "fast" && (t - b.mulai < 0.08)){
+          ctx.fillStyle = "rgba(255,255,255,0.4)";
+          ctx.fillRect(0,0,W,H);
+        }
+
+        // Overlay Gradien Bawah
+        const grad=ctx.createLinearGradient(0,H*0.55,0,H);
+        grad.addColorStop(0,"rgba(0,0,0,0)"); grad.addColorStop(1,"rgba(0,0,0,.60)");
+        ctx.fillStyle=grad; ctx.fillRect(0,H*0.55,W,H*0.45);
+
+        // Teks Layar & Subtitle Safe Zone
+        if(b.shot.teks) tulisKotakTeks(ctx, b.shot.teks, W, H*0.14, {ukuran:44, bg:"rgba(21,72,122,.92)", tebal:800});
+        const sub = b.subs.find(x=> t>=x.mulai && t<x.akhir);
+        if(sub && sub.t) tulisKotakTeks(ctx, sub.t, W, H*0.78, {ukuran:42, tebal:800});
+
+        if(CONFIG.namaBrand){ ctx.font='700 24px "Plus Jakarta Sans"'; ctx.textAlign="right"; ctx.textBaseline="top"; ctx.fillStyle="rgba(255,255,255,.90)"; ctx.fillText(CONFIG.namaBrand, W-24, 24); }
+
+        majuProgres("Merekam Video MP4…", 25 + 70*(t/durasi)); requestAnimationFrame(frame);
+      }
+      frame();
+    });
+
+    rec.stop(); trek.forEach(t=>t.stop()); media.forEach(m=>{ if(m.tagName==="VIDEO") m.pause(); });
+    await selesai;
+
+    majuProgres("Selesai!", 100);
+    const blob = new Blob(potongan, {type:format.split(";")[0]});
+    const urlHasil = URL.createObjectURL(blob);
+    $("#jadiVid").src = urlHasil; $("#unduhVid").href = urlHasil;
+    const ext = format.includes("mp4")? "mp4":"webm";
+    $("#unduhVid").download = `TikTok-${CONFIG.namaBrand.replace(/\s+/g,"")}-${Date.now()}.${ext}`;
+    $("#ketVid").textContent = `${Math.round(durasi)} detik · Rasio 9:16 Vertikal · ${(blob.size/1048576).toFixed(1)} MB`;
+    $("#jadiDiv").classList.add("on"); cv.style.display="none";
+  }catch(e){ alert("Video gagal dirender: "+e.message); }
+  
+  if(ac && ac.state!=="closed") ac.close().catch(()=>{});
+  $("#btnVideoRender").disabled=false;
+  $("#lblVideoRender").textContent="Render Video TikTok Sekarang";
+  $("#progDiv").classList.remove("on");
+};
+
+
+/* ═══ Peristiwa & Inisialisasi ═══ */
+$("#btnAI").onclick=async()=>{
+  const foto=ANTRIAN.filter(x=>x.status==="selesai"&&!x.video).slice(0,5);
+  if(!foto.length){ pesan("#pesanTerbit","buruk","Belum ada foto","Tambahkan foto dulu supaya AI bisa membacanya."); return; }
+  const b=$("#btnAI"); b.disabled=true; $("#lblAI").textContent="AI membaca foto…";
+  sembunyi("#pesanTerbit");
+  try{
+    const g=await Promise.all(foto.map(f=>kecilkan(f.file)));
+    const j=await tanyaAI(`Amati foto properti berikut lalu isi datanya. Balas HANYA JSON: {"judul":"","tipe":"Rumah|Apartemen|Tanah|Ruko|Gudang|Kost|Villa|Kantor","kt":"","km":"","deskripsi":"","fitur":""}`, g, CONFIG.modelCepat);
+    if(j.judul) $("#fJudul").value=j.judul; if(j.tipe) $("#fTipe").value=j.tipe;
+    if(j.kt) $("#fKt").value=j.kt; if(j.km) $("#fKm").value=j.km;
+    if(j.deskripsi) $("#fDeskripsi").value=j.deskripsi; if(j.fitur) $("#fFitur").value=j.fitur;
+  }catch(e){ pesan("#pesanTerbit","buruk","Gagal",esc(e.message)); }
+  b.disabled=false; $("#lblAI").textContent="Isi otomatis dari foto";
+};
+
+async function muatData(){
+  try{ DATA=await sbBaca("/listings?select=*&order=created_at.desc&limit=200"); gambarStat(); gambarTabel(); }
+  catch(err){ pesan("#pesanListing","buruk","Gagal",esc(err.message)); }
+}
+function gambarStat(){
+  const perStatus={}; DATA.forEach(d=>{ perStatus[d.status]=(perStatus[d.status]||0)+1; });
+  const kartu=(label,val)=>`<div class="st"><div class="l">${esc(label)}</div><div class="v">${val}</div></div>`;
+  $("#statistik").innerHTML=[
+    kartu("Total listing",DATA.length),
+    kartu("Tersedia",perStatus["Tersedia"]||0),
+    kartu("Booking",perStatus["Booking"]||0),
+    kartu("Terjual",perStatus["Terjual"]||0),
+    kartu("Tersewa",perStatus["Tersewa"]||0),
+  ].join("");
+}
+function gambarTabel(){
+  const q=$("#cari").value.trim().toLowerCase();
+  const h=DATA.filter(d=>!q||[d.kode,d.judul,d.kota,d.area,d.tipe,d.status].join(" ").toLowerCase().includes(q));
+  if(!h.length){ $("#tabel").innerHTML=`<div class="kosong"><b>Belum ada listing</b></div>`; return; }
+  $("#tabel").innerHTML=`<table>
+    <thead><tr><th>Properti</th><th>Harga</th><th>Lokasi</th><th>Status</th></tr></thead>
+    <tbody>${h.map(d=>`<tr>
+      <td><span class="j">${esc(d.judul)}</span><span class="k">${esc(d.kode||"—")} · ${esc(d.listing)}</span></td>
+      <td style="font-variant-numeric:tabular-nums;font-weight:700">${rupiah(d.harga)}</td>
+      <td>${esc([d.area,d.kota].filter(Boolean).join(", ")||"—")}</td>
+      <td><select data-id="${d.id}">${["Tersedia","Booking","Terjual","Tersewa"].map(s=>`<option ${s===d.status?"selected":""}>${s}</option>`).join("")}</select>
+      <button class="btn btn-garis btn-kecil" data-edit="${d.id}" style="margin-top:8px;width:100%">Edit Teks</button></td>
+    </tr>`).join("")}</tbody></table>`;
+}
+
+$$(".tab button").forEach(b=>b.onclick=()=>{ $$(".hal").forEach(h=>h.classList.toggle("aktif",h.id==="hal-"+b.dataset.hal)); $$(".tab button").forEach(x=>x.setAttribute("aria-current",x===b?"page":"false")); if(b.dataset.hal==="listing") muatData(); });
+$("#btnSimpan").onclick=simpan;
+$("#cari").oninput=gambarTabel;
+$("#btnSegar").onclick=muatData;
+
+$("#tabel").addEventListener("change",async e=>{ 
+  const s=e.target.closest("select[data-id]"); if(!s) return; 
+  s.disabled=true; 
+  try{ 
+    // Update ke Supabase
+    await sbTulis(`/listings?id=eq.${s.dataset.id}`,{status:s.value},"PATCH"); 
+    const d=DATA.find(x=>x.id===s.dataset.id); 
+    if(d) d.status=s.value; 
+    
+    // Update ke Google Sheets secara real-time
+    if (CONFIG.linkAppsScript) {
+      fetch(CONFIG.linkAppsScript, { 
+        method: "POST", 
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, 
+        body: JSON.stringify({ id: s.dataset.id, status: s.value, update_status_only: true }) 
+      }).catch(e => console.warn("Spreadsheet update status gagal:", e));
+    }
+
+    pesan("#pesanListing","baik","Status diperbarui",`Status sudah sinkron ke Supabase dan Spreadsheet.`);
+    gambarStat();
+  } catch(err) {
+    pesan("#pesanListing","buruk","Gagal memperbarui",esc(err.message));
+  }
+  s.disabled=false; 
+});
+
+$("#tabel").addEventListener("click", e => {
+  const b = e.target.closest("[data-edit]"); if (!b) return;
+  const d = DATA.find(x => String(x.id) === String(b.dataset.edit)); if (!d) return;
+  ["#fJudul","#fKode","#fHarga","#fTipe","#fListing","#fPeriode","#fKota","#fArea","#fAlamat","#fKt","#fKm","#fSertifikat","#fLt","#fLb","#fAgen","#fDeskripsi"].forEach(id=> $(id).value = d[id.substring(2).toLowerCase()] || "");
+  $("#fFitur").value = Array.isArray(d.fitur) ? d.fitur.join(", ") : (d.fitur || "");
+  $("#formTerbit").dataset.editId = d.id; $("#lblSimpan").textContent = "Update properti"; $("#formTerbit h2").textContent = "Edit data";
+  $("#jatuh").style.display = "none"; $("#rak").style.display = "none"; $("#btnAI").style.display = "none";
+  $$(".tab button")[0].click(); window.scrollTo({top:0, behavior:"smooth"});
+});
+$("#btnLagi").onclick=()=>{
+  ANTRIAN.forEach(x=>URL.revokeObjectURL(x.pra)); ANTRIAN=[]; gambarRak();
+  ["#fJudul","#fKode","#fHarga","#fKota","#fArea","#fAlamat","#fKt","#fKm","#fLt","#fLb","#fDeskripsi","#fFitur","#fAgen"].forEach(id=>$(id).value="");
+  delete $("#formTerbit").dataset.editId; $("#lblSimpan").textContent = "Simpan & terbitkan"; $("#formTerbit h2").textContent = "Properti baru";
+  $("#jatuh").style.display = ""; $("#rak").style.display = "grid"; $("#btnAI").style.display = "inline-flex";
+  $("#formTerbit").style.display="block"; $("#hasilTerbit").style.display="none"; window.scrollTo({top:0});
+};
+
+$("#jatuh").onclick=()=>$("#pilihBerkas").click();
+$("#pilihBerkas").onchange=e=>{ tambahBerkas(e.target.files); e.target.value=""; };
+["dragover","dragenter"].forEach(ev=>$("#jatuh").addEventListener(ev,e=>{e.preventDefault();$("#jatuh").classList.add("atas2");}));
+["dragleave","drop"].forEach(ev=>$("#jatuh").addEventListener(ev,e=>{e.preventDefault();$("#jatuh").classList.remove("atas2");}));
+$("#jatuh").addEventListener("drop",e=>{ if(e.dataTransfer.files.length) tambahBerkas(e.dataTransfer.files); });
+$("#rak").addEventListener("click",e=>{
+  const b=e.target.closest("[data-buang]"); if(!b) return;
+  const it=ANTRIAN.find(x=>x.id===+b.dataset.buang); if(it) URL.revokeObjectURL(it.pra);
+  ANTRIAN=ANTRIAN.filter(x=>x.id!==+b.dataset.buang); gambarRak();
+});
+
+async function cobaMasuk(){
+  const email=$("#mEmail").value.trim(), sandi=$("#mSandi").value;
+  if(!email||!sandi) return pesan("#pesanMasuk","buruk","Belum lengkap","Isi email dan kata sandi.");
+  const b=$("#btnMasuk"); b.disabled=true; $("#lblMasuk").textContent="Memeriksa…";
+  try{ SESI=await masuk(email,sandi); $("#layarMasuk").style.display="none"; $("#layarApp").style.display="block"; await muatData(); }
+  catch(err){ pesan("#pesanMasuk","buruk","Tidak bisa masuk",esc(err.message)); }
+  b.disabled=false; $("#lblMasuk").textContent="Masuk";
+}
+$("#btnMasuk").onclick=cobaMasuk; $("#mSandi").onkeydown=e=>{ if(e.key==="Enter") cobaMasuk(); };
+$("#btnKeluar").onclick=()=>{ SESI=null; location.reload(); };
+$("#brandNama").textContent=CONFIG.namaBrand; $("#masukJudul").textContent=CONFIG.namaBrand+" Studio"; document.title=`Studio — ${CONFIG.namaBrand}`;
+</script>
+</body>
+</html>
